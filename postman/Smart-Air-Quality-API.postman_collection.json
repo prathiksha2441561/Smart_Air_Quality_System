@@ -1,0 +1,318 @@
+{
+    "info": {
+        "name": "Smart Air Quality API",
+        "description": "Postman collection for Smart Air Quality Monitoring System v2.0",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000/api"
+        },
+        {
+            "key": "accessToken",
+            "value": ""
+        },
+        {
+            "key": "refreshToken",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/register",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Test User\",\"email\":\"test@example.com\",\"password\":\"Test@1234\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login Admin",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/login",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"admin@airquality.com\",\"password\":\"Admin@123\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login User",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/login",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"john@example.com\",\"password\":\"User@1234\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Refresh Token",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/auth/refresh-token",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"refreshToken\":\"{{refreshToken}}\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Me",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/auth/me",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Sensors",
+            "item": [
+                {
+                    "name": "List Sensors",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/sensors",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Sensor Stats",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/sensors/stats",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Create Sensor",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/sensors",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"sensorId\":\"SEN-NEW\",\"name\":\"New Sensor\",\"location\":{\"name\":\"Test Location\",\"latitude\":12.97,\"longitude\":77.59},\"type\":\"outdoor\"}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Live AQI",
+            "item": [
+                {
+                    "name": "Latest All Cities",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/live-aqi/latest",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "City Data",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/live-aqi/city/Bengaluru",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "24h Trend",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/live-aqi/trend/Bengaluru",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Cities List",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/live-aqi/cities",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Analytics",
+            "item": [
+                {
+                    "name": "Weekly",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/analytics/weekly",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Forecast",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/analytics/forecast/Bengaluru",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Summary",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/analytics/summary",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Reports",
+            "item": [
+                {
+                    "name": "Generate JSON",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/reports/generate?source=live",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Download CSV",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/reports/generate?source=live&format=csv",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "Download PDF",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/reports/generate?source=live&format=pdf",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{accessToken}}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Health Check",
+            "item": [
+                {
+                    "name": "Health",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/health"
+                    }
+                }
+            ]
+        }
+    ]
+}
